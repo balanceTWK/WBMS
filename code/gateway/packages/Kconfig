@@ -1,0 +1,7 @@
+menu "Local packages options"
+
+source "packages/third-party/Kconfig"
+source "packages/artinchip/Kconfig"
+source "packages/BWPS/Kconfig"
+
+endmenu

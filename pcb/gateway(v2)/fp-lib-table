@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kicad_lceda")(type "KiCad")(uri "${MY_KICAD_PATH}/balance_lib/kicad_lceda.pretty")(options "")(descr ""))
+  (lib (name "lc_lib")(type "KiCad")(uri "${MY_KICAD_PATH}/lc_kicad_lib/lc_lib.pretty")(options "")(descr ""))
+)

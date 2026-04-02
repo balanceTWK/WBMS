@@ -1,0 +1,3 @@
+[submodule "code/gateway/packages/BWPS"]
+	path = code/gateway/packages/BWPS
+	url = git@github.com:balanceTWK/BWPS.git

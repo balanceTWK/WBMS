@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "app_localdata.h": "c",
+        "app_rs485.h": "c",
+        "array": "c",
+        "string": "c",
+        "string_view": "c"
+    }
+}

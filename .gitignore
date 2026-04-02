@@ -1,0 +1,11 @@
+terminal-backups
+gateway-backups
+.DS_Store
+code/esp32c3/bleprph_advertise/build
+code/esp32c3/bleprph_scan/build
+code/esp32c3/turmass_terminal/build
+
+pcb/terminal/fp-info-cache
+pcb/terminal/terminal.kicad_prl
+*.zip
+pcb/gateway(v2)/fp-info-cache

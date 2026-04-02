@@ -1,0 +1,15 @@
+dependencies:
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 5.1.1
+  nimble_central_utils:
+    component_hash: null
+    source:
+      path: /home/balancetwk/esp/esp-idf/examples/bluetooth/nimble/common/nimble_central_utils
+      type: local
+    version: '*'
+manifest_hash: 9446c57cf76ac18da07bbcd4efd233e2d6a945a14814ecb4c81ff478a96ba495
+target: esp32c3
+version: 1.0.0
