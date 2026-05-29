@@ -38,7 +38,7 @@
 
 #define GATT_SVR_SVC_ALERT_UUID 0x1811
 
-// extern void blink_led_ble_ctrl(uint32_t red, uint32_t green, uint32_t blue);
+extern void blink_led_ble_ctrl(uint32_t red, uint32_t green, uint32_t blue);
 
 // void
 // print_uuid(const ble_uuid_t *uuid)
@@ -66,53 +66,36 @@ void print_adv_fields(const struct ble_hs_adv_fields *fields)
         // BALANCE_LOG("%s:%d\r\n", __FUNCTION__,__LINE__);
         if( 0 == strcmp(s,"Balance"))
         {
-                BALANCE_LOG("%X",fields->uuids16[0].value);
-            // BALANCE_LOG("    name(%scomplete)=%s\n",
-            //             fields->name_is_complete ? "" : "in", s);
-
-            // if (fields->uuids16 != NULL) {
-            //     BALANCE_LOG("    uuids16(%scomplete)=",
-            //                 fields->uuids16_is_complete ? "" : "in");
-            //     for (i = 0; i < fields->num_uuids16; i++) {
-            //         print_uuid(&fields->uuids16[i].u);
-            //         BALANCE_LOG(" ");
-            //     }
-            //     BALANCE_LOG("\n");
-
-            //     BALANCE_LOG("%X",fields->uuids16[0].value);
-
-                
-            //     if(fields->uuids16[0].value == 0xcc01)
-            //     {
-            //         blink_led_ble_ctrl(255,0,0);
-            //     }
-            //     else if(fields->uuids16[0].value == 0xcc02)
-            //     {
-            //         blink_led_ble_ctrl(0,255,0);
-            //     }
-            //     else if(fields->uuids16[0].value == 0xcc03)
-            //     {
-            //         blink_led_ble_ctrl(0,0,255);
-            //     }
-            //     else if(fields->uuids16[0].value == 0xcc04)
-            //     {
-            //         blink_led_ble_ctrl(60,18,6);
-            //     }
-            //     else if(fields->uuids16[0].value == 0xcc05)
-            //     {
-            //         blink_led_ble_ctrl(115,30,143);
-            //     }
-            //     else if(fields->uuids16[0].value == 0xcc06)
-            //     {
-            //         blink_led_ble_ctrl(255,255,255);
-            //     }
-            //     else if(fields->uuids16[0].value == 0xccFF)
-            //     {
-            //         blink_led_ble_ctrl(0,0,0);
-            //     }
-
-            //     BALANCE_LOG("\n");
-            // }
+            BALANCE_LOG("%X",fields->uuids16[0].value);
+            if (fields->uuids16 != NULL)
+            {
+                switch (fields->uuids16[0].value)
+                {
+                case 0xcc01:
+                    blink_led_ble_ctrl(255, 0, 0);
+                    break;
+                case 0xcc02:
+                    blink_led_ble_ctrl(0, 255, 0);
+                    break;
+                case 0xcc03:
+                    blink_led_ble_ctrl(0, 0, 255);
+                    break;
+                case 0xcc04:
+                    blink_led_ble_ctrl(60, 18, 6);
+                    break;
+                case 0xcc05:
+                    blink_led_ble_ctrl(115, 30, 143);
+                    break;
+                case 0xcc06:
+                    blink_led_ble_ctrl(255, 255, 255);
+                    break;
+                case 0xccFF:
+                    blink_led_ble_ctrl(0, 0, 0);
+                    break;
+                default:
+                    break;
+                }
+            }
         }
 
     }
